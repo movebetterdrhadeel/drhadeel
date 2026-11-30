@@ -1,6 +1,10 @@
 name: Update CBE reference price
 
 on:
+  push:
+    paths:
+      - ".github/workflows/update-cbe-reference-price.yml"
+      - "scripts/update_rates.py"
   schedule:
     # 14:30 Cairo in winter / 15:30 in summer; Sunday to Thursday.
     - cron: "30 12 * * 0-4"
