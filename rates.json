@@ -1,0 +1,23 @@
+{
+  "product": "MOVE BETTER Essentials",
+  "base_price": {
+    "amount": "3.00",
+    "currency": "USD"
+  },
+  "local_price": {
+    "amount": null,
+    "currency": "EGP",
+    "status": "awaiting_first_verified_cbe_update"
+  },
+  "conversion": {
+    "base_currency": "USD",
+    "quote_currency": "EGP",
+    "rate": null,
+    "rate_date": null
+  },
+  "source": {
+    "name": "Central Bank of Egypt (CBE)",
+    "publisher_url": "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates"
+  },
+  "updated_at_utc": null
+}
