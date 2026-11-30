@@ -30,13 +30,32 @@ document.getElementById('year').textContent=new Date().getFullYear();
  const labels={EG:'Egypt · EGP',US:'United States · USD'};
  function getSaved(){const m=document.cookie.match(/(?:^|; )mb_country=([^;]+)/);return m?decodeURIComponent(m[1]):'';}
  function save(code){document.cookie='mb_country='+encodeURIComponent(code)+'; max-age=31536000; path=/; SameSite=Lax';}
+ async function loadEgyptPrice(){
+  regionalStatus.textContent='🇪🇬 Egypt selected · Checking the latest local price…';
+  try{
+   const response=await fetch('rates.json?updated='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw new Error('Rate file unavailable');
+   const data=await response.json();
+   const amount=data?.local_price?.amount;
+   const rateDate=data?.conversion?.rate_date;
+   if(typeof amount!=='string'||!/^\\d+\\.\\d{2}$/.test(amount)||!rateDate){
+    regionalStatus.textContent='🇪🇬 Egypt selected · Local EGP price will appear after the first verified CBE rate update.';
+    return;
+   }
+   const formatted=Number(amount).toLocaleString('en-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
+   priceContext.textContent='International reference price: $3.00 USD · Egyptian local price: EGP '+formatted+'.';
+   regionalStatus.textContent='🇪🇬 Egypt selected · EGP '+formatted+' · Rate updated '+rateDate+'.';
+  }catch(error){
+   regionalStatus.textContent='🇪🇬 Egypt selected · The latest local price is temporarily unavailable. Please check again shortly.';
+  }
+ }
  function select(code){
   options.forEach(o=>{const active=o.dataset.country===code;o.setAttribute('aria-pressed',String(active));o.querySelector('.tick').textContent=active?'✓':'';});
   if(code==='EG'){
-   note.textContent='Egypt selected. EGP checkout via Paymob will be enabled after merchant approval.';
-   priceContext.textContent='International reference price: $3.00 USD · Egypt customers will see the EGP equivalent at checkout.';
+   note.textContent='Egypt selected. Paymob checkout will be enabled after merchant approval.';
+   priceContext.textContent='International reference price: $3.00 USD · Loading Egyptian local price…';
    purchaseStatus.textContent='Paymob checkout · Coming soon';
-   regionalStatus.textContent='🇪🇬 Egypt selected · EGP price conversion and Paymob checkout will be connected after the accepted exchange-rate method and merchant setup are confirmed.';
+   loadEgyptPrice();
   }else if(code==='US'){
    note.textContent='United States selected. Google Play Books link will be added after approval.';
    priceContext.textContent='United States reference price: $3.00 USD · Google Play Books purchase link coming soon.';
