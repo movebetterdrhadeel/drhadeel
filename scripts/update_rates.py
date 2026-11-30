@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Refresh MOVE BETTER Essentials' EGP reference price from CBE-published data.
+"""Refresh MOVE BETTER Essentials' EGP reference price from the CBE dataset.
 
-The upstream Frankfurter provider endpoint is pinned to the CBE dataset (not its
-blended multi-provider feed). It returns the CBE reference midpoint in EGP per USD.
+The provider-specific endpoint is pinned to the Central Bank of Egypt (CBE)
+dataset, not Frankfurter's blended multi-provider feed. The returned CBE
+reference rate is used as published/derived by that provider dataset. This is
+a product-pricing reference only, not a payment or forex execution rate.
+
 If the request fails, is malformed, or is older than the stored publication,
 the script exits without changing rates.json.
 """
 from __future__ import annotations
 
 import json
-import os
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -29,7 +31,10 @@ def fetch_cbe_rate() -> dict:
     url = SOURCE_URL + "?" + urllib.parse.urlencode({"expand": "providers"})
     request = urllib.request.Request(
         url,
-        headers={"Accept": "application/json", "User-Agent": "MOVE-BETTER-Essentials-rate-updater/1.0"},
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "MOVE-BETTER-Essentials-rate-updater/1.0",
+        },
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         if response.status != 200:
@@ -47,9 +52,9 @@ def fetch_cbe_rate() -> dict:
     if rate <= 0:
         raise RuntimeError("Rate must be a positive number")
 
-    # The provider-specific endpoint must identify CBE as the observation source.
+    # Provider-specific response should identify the CBE observation.
     providers = payload.get("providers")
-    if providers is not None and not any(
+    if not isinstance(providers, list) or not any(
         isinstance(item, dict) and str(item.get("key", "")).lower() == "cbe"
         for item in providers
     ):
@@ -65,7 +70,7 @@ def main() -> int:
         if OUTPUT.exists():
             previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
 
-        previous_date = str(previous.get("rate_date", ""))
+        previous_date = str(previous.get("conversion", {}).get("rate_date") or "")
         if previous_date:
             date.fromisoformat(previous_date)
             if result["date"] < previous_date:
@@ -85,35 +90,42 @@ def main() -> int:
             "base_price": {"amount": "3.00", "currency": "USD"},
             "local_price": {
                 "amount": format(egp_price, ".2f"),
-                "currency": "EGP"
+                "currency": "EGP",
             },
             "conversion": {
                 "base_currency": "USD",
                 "quote_currency": "EGP",
                 "rate": format(result["rate"], "f"),
-                "rate_date": result["date"]
+                "rate_date": result["date"],
             },
             "source": {
                 "name": "Central Bank of Egypt (CBE) published reference rate",
                 "publisher_url": SOURCE_PAGE,
-                "data_access": "CBE provider dataset via Frankfurter API",
-                "data_url": SOURCE_URL
+                "data_access": "CBE-specific provider dataset via Frankfurter API",
+                "data_url": SOURCE_URL,
             },
-            "updated_at_utc": __import__("datetime").datetime.now(
-                __import__("datetime").timezone.utc
-            ).isoformat(timespec="seconds").replace("+00:00", "Z")
+            "updated_at_utc": datetime.now(timezone.utc).isoformat(
+                timespec="seconds"
+            ).replace("+00:00", "Z"),
         }
 
         OUTPUT.write_text(
             json.dumps(document, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8"
+            encoding="utf-8",
         )
         print(
             f"Updated: $3.00 USD × {result['rate']} EGP/USD "
             f"= {egp_price} EGP (CBE publication {result['date']})"
         )
         return 0
-    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, RuntimeError) as exc:
+    except (
+        urllib.error.URLError,
+        TimeoutError,
+        ValueError,
+        KeyError,
+        RuntimeError,
+        TypeError,
+    ) as exc:
         print(f"Rate update failed safely: {exc}", file=sys.stderr)
         return 1
 
