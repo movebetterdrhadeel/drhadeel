@@ -1,0 +1,38 @@
+name: Update CBE reference price
+
+on:
+  schedule:
+    # 13:30 Cairo in winter / 14:30 in summer; Sunday to Thursday.
+    - cron: "30 11 * * 0-4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cbe-reference-price
+  cancel-in-progress: false
+
+jobs:
+  update-rate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Retrieve and validate CBE reference rate
+        run: python scripts/update_rates.py
+      - name: Commit updated public rate file
+        run: |
+          if git diff --quiet -- rates.json; then
+            echo "No newer CBE publication. Keeping the existing verified rate."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rates.json
+          git commit -m "Update CBE reference price"
+          git push
