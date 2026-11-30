@@ -19,13 +19,13 @@
 <figure><img src="preview-shoulder-rolls.png" alt="Sample page 7: Shoulder Rolls illustrated beginner exercise" loading="lazy"><figcaption>Page 7 · Shoulder Rolls</figcaption></figure>
 <figure><img src="preview-learn-to-squat.png" alt="Sample page 15: Learn to Squat illustrated beginner exercise" loading="lazy"><figcaption>Page 15 · Learn to Squat</figcaption></figure>
 </div><p class="preview-note">Two sample exercise pages from the 27-page digital edition. The complete PDF is not publicly available.</p></section>
-<section class="band" id="availability"><div class="eyebrow">Digital edition</div><h2>MOVE BETTER Essentials</h2><p class="price">$3.00 <span>USD</span></p><p class="price-context" id="priceContext">International reference price · United States purchase link coming soon.</p><p>Illustrated digital PDF edition. Your country selection will determine the available payment route.</p><div class="status" id="purchaseStatus">Checkout coming soon · No payments collected yet</div><div class="regional-status" id="regionalStatus" aria-live="polite">Choose a country above to view local purchase information.</div></section>
+<section class="band" id="availability"><div class="eyebrow">Digital edition</div><h2>MOVE BETTER Essentials</h2><p class="price" id="displayPrice">Choose country</p><p class="price-context" id="priceContext">Choose your country to view its local price.</p><p>Illustrated digital PDF edition. Your country selection will determine the available payment route.</p><div class="status" id="purchaseStatus">Checkout coming soon · No payments collected yet</div><div class="regional-status" id="regionalStatus" aria-live="polite">Choose a country above to view local purchase information.</div></section>
 </main><footer>© <span id="year">2026</span> Dr Hadeel. All rights reserved. This guide is for general education and is not individualized medical advice.<br><br><a href="privacy-policy.html">Privacy Policy</a> · <a href="refund-policy.html">Return &amp; Refund Policy</a> · <a href="contact.html">Contact Us</a></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
  const trigger=document.getElementById('countryTrigger'),menu=document.getElementById('countryMenu'),note=document.getElementById('countryNote');
- const priceContext=document.getElementById('priceContext'),purchaseStatus=document.getElementById('purchaseStatus'),regionalStatus=document.getElementById('regionalStatus');
+ const displayPrice=document.getElementById('displayPrice'),priceContext=document.getElementById('priceContext'),purchaseStatus=document.getElementById('purchaseStatus'),regionalStatus=document.getElementById('regionalStatus');
  const options=[...document.querySelectorAll('.country-option')];
  const labels={EG:'Egypt · EGP',US:'United States · USD'};
  function getSaved(){const m=document.cookie.match(/(?:^|; )mb_country=([^;]+)/);return m?decodeURIComponent(m[1]):'';}
@@ -39,31 +39,39 @@ document.getElementById('year').textContent=new Date().getFullYear();
    const amount=data?.local_price?.amount;
    const rateDate=data?.conversion?.rate_date;
    if(typeof amount!=='string'||!/^\d+\.\d{2}$/.test(amount)||!rateDate){
-    regionalStatus.textContent='🇪🇬 Egypt selected · Local EGP price will appear after the first verified CBE rate update.';
+    displayPrice.textContent='Price unavailable';
+    priceContext.textContent='Egypt local price';
+    regionalStatus.textContent='🇪🇬 Egypt selected · Local price is awaiting a verified CBE rate.';
     return;
    }
    const formatted=Number(amount).toLocaleString('en-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
-   priceContext.textContent='International reference price: $3.00 USD · Egyptian local price: EGP '+formatted+'.';
+   displayPrice.textContent='EGP '+formatted;
+   priceContext.textContent='Egypt local price';
    regionalStatus.textContent='🇪🇬 Egypt selected · EGP '+formatted+' · Rate updated '+rateDate+'.';
   }catch(error){
-   regionalStatus.textContent='🇪🇬 Egypt selected · The latest local price is temporarily unavailable. Please check again shortly.';
+   displayPrice.textContent='Price unavailable';
+   priceContext.textContent='Egypt local price';
+   regionalStatus.textContent='🇪🇬 Egypt selected · The local price is temporarily unavailable. Please check again shortly.';
   }
  }
  function select(code){
   options.forEach(o=>{const active=o.dataset.country===code;o.setAttribute('aria-pressed',String(active));o.querySelector('.tick').textContent=active?'✓':'';});
   if(code==='EG'){
    note.textContent='Egypt selected. Paymob checkout will be enabled after merchant approval.';
-   priceContext.textContent='International reference price: $3.00 USD · Loading Egyptian local price…';
+   displayPrice.textContent='Loading…';
+   priceContext.textContent='Egypt local price';
    purchaseStatus.textContent='Paymob checkout · Coming soon';
    loadEgyptPrice();
   }else if(code==='US'){
    note.textContent='United States selected. Google Play Books link will be added after approval.';
-   priceContext.textContent='United States reference price: $3.00 USD · Google Play Books purchase link coming soon.';
+   displayPrice.textContent='$3.00 USD';
+   priceContext.textContent='United States price';
    purchaseStatus.textContent='Google Play Books · Coming soon';
    regionalStatus.textContent='🇺🇸 United States selected · USD purchase through Google Play Books will be available after approval.';
   }else{
    note.textContent='Choose a country to see its purchase information.';
-   priceContext.textContent='International reference price · $3.00 USD.';
+   displayPrice.textContent='Choose country';
+   priceContext.textContent='Choose your country to view its local price.';
    purchaseStatus.textContent='Checkout coming soon · No payments collected yet';
    regionalStatus.textContent='Choose a country above to view local purchase information.';
   }
