@@ -5,19 +5,20 @@
     "currency": "USD"
   },
   "local_price": {
-    "amount": null,
-    "currency": "EGP",
-    "status": "awaiting_first_verified_cbe_update"
+    "amount": "163.89",
+    "currency": "EGP"
   },
   "conversion": {
     "base_currency": "USD",
     "quote_currency": "EGP",
-    "rate": null,
-    "rate_date": null
+    "rate": "54.6304",
+    "rate_date": "2026-11-29"
   },
   "source": {
-    "name": "Central Bank of Egypt (CBE)",
-    "publisher_url": "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates"
+    "name": "Central Bank of Egypt (CBE) published reference rate",
+    "publisher_url": "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
+    "data_access": "CBE-specific provider dataset via Frankfurter API",
+    "data_url": "https://api.frankfurter.dev/v2/providers/cbe/rate/USD/EGP"
   },
-  "updated_at_utc": null
+  "updated_at_utc": "2026-11-30T13:27:56Z"
 }
