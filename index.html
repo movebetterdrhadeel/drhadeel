@@ -38,7 +38,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    const data=await response.json();
    const amount=data?.local_price?.amount;
    const rateDate=data?.conversion?.rate_date;
-   if(typeof amount!=='string'||!/^\\d+\\.\\d{2}$/.test(amount)||!rateDate){
+   if(typeof amount!=='string'||!/^\d+\.\d{2}$/.test(amount)||!rateDate){
     regionalStatus.textContent='🇪🇬 Egypt selected · Local EGP price will appear after the first verified CBE rate update.';
     return;
    }
