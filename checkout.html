@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Checkout information for MOVE BETTER Essentials, the illustrated digital guide by Dr Hadeel.">
+<title>Checkout | MOVE BETTER Essentials</title>
+<style>
+:root{--cream:#f8f5ed;--sage:#536f5b;--deep:#263e32;--ink:#253229;--muted:#68756a;--line:#d9ded5;--white:#fffdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px max(6vw,20px);border-bottom:1px solid var(--line)}
+header a{color:var(--deep);text-decoration:none}header strong{font-size:1.25rem;letter-spacing:.03em}
+nav{font: .88rem Arial,sans-serif}nav a{margin-left:20px;text-decoration:none;color:var(--deep)}
+main{max-width:960px;margin:54px auto 80px;padding:0 22px}
+.eyebrow{font:700 .72rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.12;font-weight:400;color:var(--deep);margin:12px 0}
+.intro{max-width:650px;color:#4f5e52}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:34px;align-items:start}
+.panel{background:var(--white);border:1px solid #e2e5dc;border-radius:5px;padding:28px}
+h2{font-size:1.35rem;font-weight:400;color:var(--deep);margin:0 0 18px}
+label{display:block;font:600 .82rem Arial,sans-serif;color:var(--deep);margin:18px 0 7px}
+select,input{width:100%;padding:13px 12px;border:1px solid #cfd8cc;border-radius:3px;background:#fff;color:var(--ink);font:1rem Arial,sans-serif}
+select:focus,input:focus{outline:2px solid #536f5b44;border-color:var(--sage)}
+.help{font:.8rem Arial,sans-serif;color:var(--muted);margin:7px 0 0}
+.summary-line{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #e8e9e1;font: .9rem Arial,sans-serif}
+.summary-line.total{border:0;padding-top:20px;font-weight:700;color:var(--deep);font-size:1rem}
+.price{font:2.2rem Georgia,serif;color:var(--deep);margin:0}
+.status{padding:15px;background:#edf1e9;border-left:3px solid var(--sage);margin-top:20px;font:.86rem Arial,sans-serif;color:#425448}
+.status strong{display:block;margin-bottom:4px}
+.note{font:.82rem Arial,sans-serif;color:var(--muted);margin-top:18px}
+.button{display:block;width:100%;margin-top:22px;padding:14px 18px;border:0;border-radius:3px;background:#d8ddd3;color:#536052;text-align:center;font:700 .88rem Arial,sans-serif;letter-spacing:.03em;cursor:not-allowed}
+.links{font:.82rem Arial,sans-serif;margin-top:20px}.links a{color:var(--sage);margin-right:12px}
+footer{padding:28px 20px;text-align:center;border-top:1px solid var(--line);font:.8rem Arial,sans-serif;color:var(--muted)}
+footer a{color:var(--sage);text-decoration:none;margin:0 9px}
+@media(max-width:720px){header{gap:12px;flex-wrap:wrap}nav{width:100%}nav a{margin:0 16px 0 0}.layout{grid-template-columns:1fr}main{margin-top:38px}}
+</style>
+</head>
+<body>
+<header><a href="index.html"><strong>Dr Hadeel</strong></a><nav><a href="index.html">Home</a><a href="index.html#inside">The Book</a><a href="contact.html">Contact</a></nav></header>
+<main>
+<div class="eyebrow">MOVE BETTER Essentials · Digital edition</div>
+<h1>Checkout</h1>
+<p class="intro">Review the digital edition and your local price below. Your PDF will be delivered by email after a payment has been successfully confirmed.</p>
+<div class="layout">
+<section class="panel" aria-labelledby="details-title">
+<h2 id="details-title">Purchase details</h2>
+<label for="country">Country / region</label>
+<select id="country" name="country">
+<option value="EG">Egypt</option>
+<option value="US">United States</option>
+</select>
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" disabled aria-describedby="email-help">
+<p class="help" id="email-help">Email collection will be enabled when secure checkout is activated.</p>
+<div class="status" role="status" aria-live="polite" id="availability">
+<strong>Payments are not active yet</strong>
+Paymob merchant approval is still pending for Egypt. The international purchase route is also awaiting Google Play Books approval. No payment can be made on this page at this time.
+</div>
+<button class="button" type="button" disabled aria-disabled="true">Checkout temporarily unavailable</button>
+<p class="note">Please do not send payment details by email or message. We will enable secure payment once the payment provider has approved the account and the integration has been tested.</p>
+</section>
+<aside class="panel" aria-labelledby="summary-title">
+<h2 id="summary-title">Order summary</h2>
+<div class="summary-line"><span>Product</span><strong>MOVE BETTER Essentials</strong></div>
+<div class="summary-line"><span>Format</span><span>Illustrated digital PDF</span></div>
+<div class="summary-line"><span>Delivery</span><span>Email after confirmed payment</span></div>
+<div class="summary-line total"><span>Local price</span><span class="price" id="price">Loading…</span></div>
+<p class="help" id="price-note">The displayed price depends on your selected country.</p>
+<p class="note">Digital delivery is intended for the purchaser's personal use. Please review the <a href="refund-policy.html">Return &amp; Refund Policy</a> and <a href="privacy-policy.html">Privacy Policy</a> before purchase.</p>
+</aside>
+</div>
+<div class="links"><a href="index.html">Return to home</a><a href="contact.html">Contact support</a></div>
+</main>
+<footer>© <span id="year">2026</span> Dr Hadeel · MOVE BETTER Essentials<br><br><a href="privacy-policy.html">Privacy Policy</a><a href="refund-policy.html">Return &amp; Refund Policy</a><a href="contact.html">Contact Us</a></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+ const country=document.getElementById('country'),price=document.getElementById('price'),note=document.getElementById('price-note');
+ function savedCountry(){const m=document.cookie.match(/(?:^|; )mb_country=([^;]+)/);return m?decodeURIComponent(m[1]):'';}
+ function saveCountry(code){document.cookie='mb_country='+encodeURIComponent(code)+'; max-age=31536000; path=/; SameSite=Lax';}
+ async function showPrice(){
+  const code=country.value;saveCountry(code);
+  if(code==='US'){price.textContent='$3.00 USD';note.textContent='United States local price';return;}
+  price.textContent='Loading…';note.textContent='Egypt local price';
+  try{
+   const response=await fetch('rates.json?updated='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw new Error('Price unavailable');
+   const data=await response.json(),amount=data?.local_price?.amount;
+   if(typeof amount!=='string'||!/^\d+\.\d{2}$/.test(amount))throw new Error('Invalid price');
+   price.textContent='EGP '+Number(amount).toLocaleString('en-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
+   note.textContent='Egypt local price';
+  }catch(e){price.textContent='Temporarily unavailable';note.textContent='Please check again shortly.';}
+ }
+ const saved=savedCountry();if(saved==='US'||saved==='EG')country.value=saved;
+ country.addEventListener('change',showPrice);showPrice();
+})();
+</script>
+</body>
+</html>
