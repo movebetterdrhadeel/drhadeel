@@ -3,91 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Checkout information for MOVE BETTER Essentials, the illustrated digital guide by Dr Hadeel.">
+<meta name="description" content="Secure checkout for MOVE BETTER Essentials, the illustrated digital guide by Dr Hadeel.">
 <title>Checkout | MOVE BETTER Essentials</title>
 <style>
-:root{--cream:#f8f5ed;--sage:#536f5b;--deep:#263e32;--ink:#253229;--muted:#68756a;--line:#d9ded5;--white:#fffdf8}
+:root{--cream:#f7f7f4;--sage:#536f5b;--deep:#263e32;--ink:#202820;--muted:#68756a;--line:#dfe3dc;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px max(6vw,20px);border-bottom:1px solid var(--line)}
-header a{color:var(--deep);text-decoration:none}header strong{font-size:1.25rem;letter-spacing:.03em}
-nav{font: .88rem Arial,sans-serif}nav a{margin-left:20px;text-decoration:none;color:var(--deep)}
-main{max-width:960px;margin:54px auto 80px;padding:0 22px}
-.eyebrow{font:700 .72rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
-h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.12;font-weight:400;color:var(--deep);margin:12px 0}
-.intro{max-width:650px;color:#4f5e52}
-.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:34px;align-items:start}
-.panel{background:var(--white);border:1px solid #e2e5dc;border-radius:5px;padding:28px}
-h2{font-size:1.35rem;font-weight:400;color:var(--deep);margin:0 0 18px}
-label{display:block;font:600 .82rem Arial,sans-serif;color:var(--deep);margin:18px 0 7px}
-select,input{width:100%;padding:13px 12px;border:1px solid #cfd8cc;border-radius:3px;background:#fff;color:var(--ink);font:1rem Arial,sans-serif}
-select:focus,input:focus{outline:2px solid #536f5b44;border-color:var(--sage)}
-.help{font:.8rem Arial,sans-serif;color:var(--muted);margin:7px 0 0}
-.summary-line{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #e8e9e1;font: .9rem Arial,sans-serif}
-.summary-line.total{border:0;padding-top:20px;font-weight:700;color:var(--deep);font-size:1rem}
-.price{font:2.2rem Georgia,serif;color:var(--deep);margin:0}
-.status{padding:15px;background:#edf1e9;border-left:3px solid var(--sage);margin-top:20px;font:.86rem Arial,sans-serif;color:#425448}
-.status strong{display:block;margin-bottom:4px}
-.note{font:.82rem Arial,sans-serif;color:var(--muted);margin-top:18px}
-.button{display:block;width:100%;margin-top:22px;padding:14px 18px;border:0;border-radius:3px;background:var(--sage);color:#fff;text-align:center;font:700 .88rem Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
-.links{font:.82rem Arial,sans-serif;margin-top:20px}.links a{color:var(--sage);margin-right:12px}
-footer{padding:28px 20px;text-align:center;border-top:1px solid var(--line);font:.8rem Arial,sans-serif;color:var(--muted)}
-footer a{color:var(--sage);text-decoration:none;margin:0 9px}
-@media(max-width:720px){header{gap:12px;flex-wrap:wrap}nav{width:100%}nav a{margin:0 16px 0 0}.layout{grid-template-columns:1fr}main{margin-top:38px}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);background:#fff;border-bottom:1px solid var(--line)}
+header a{color:var(--deep);text-decoration:none}header strong{font:600 1.15rem Georgia,serif;letter-spacing:.03em}
+nav{font-size:.88rem}nav a{margin-left:22px}
+main{max-width:1050px;margin:38px auto 70px;padding:0 20px}
+.crumb{font-size:.78rem;color:var(--muted);margin-bottom:18px}.crumb a{color:var(--sage)}
+h1{font:400 clamp(2rem,4vw,2.8rem) Georgia,serif;color:var(--deep);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;font-size:.94rem}
+.checkout-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:22px;align-items:start}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:25px;box-shadow:0 4px 18px #1e302008}
+.section-title{font-size:1.08rem;font-weight:700;margin:0 0 18px;color:var(--deep)}
+label{display:block;font-size:.84rem;font-weight:700;margin:17px 0 7px}
+input,select{width:100%;padding:14px 13px;border:1px solid #cbd4ca;border-radius:7px;background:#fff;color:var(--ink);font:1rem Arial,sans-serif}
+input:focus,select:focus{outline:2px solid #536f5b35;border-color:var(--sage)}
+.hint{font-size:.78rem;color:var(--muted);margin:7px 0 0}
+.payment-choice{display:flex;align-items:center;gap:12px;border:1px solid #b8c8ba;background:#f5f8f3;border-radius:9px;padding:16px;margin-top:12px}
+.radio{width:19px;height:19px;accent-color:var(--sage);flex:none}
+.payment-copy{flex:1}.payment-copy strong{display:block;font-size:.93rem}.payment-copy small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.secure{font-size:.72rem;color:var(--sage);font-weight:700;white-space:nowrap}
+.product{display:flex;gap:15px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.cover{width:76px;height:88px;object-fit:cover;border-radius:5px;border:1px solid var(--line);background:#eef1e9}
+.product-name{font:600 1rem Georgia,serif;color:var(--deep)}.product-meta{font-size:.78rem;color:var(--muted);margin-top:5px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #edf0eb;font-size:.88rem}
+.total{font-size:1rem;font-weight:700;color:var(--deep);border:0;padding-top:18px}
+.total strong{font:400 1.65rem Georgia,serif}
+.pay{width:100%;border:0;border-radius:7px;background:var(--sage);color:#fff;padding:16px;margin-top:18px;font-size:.95rem;font-weight:700;cursor:pointer}
+.pay:hover{background:var(--deep)}
+.pay:focus-visible{outline:3px solid #536f5b55;outline-offset:3px}
+.message{display:none;margin-top:13px;padding:12px 14px;border-radius:7px;background:#f5f1e8;color:#665333;font-size:.82rem}
+.message.show{display:block}
+.terms{font-size:.75rem;color:var(--muted);margin-top:15px}.terms a{color:var(--sage)}
+.back{display:inline-block;margin-top:22px;color:var(--sage);font-size:.84rem}
+footer{border-top:1px solid var(--line);background:#fff;padding:26px 20px;text-align:center;color:var(--muted);font-size:.78rem}
+footer a{color:var(--sage);margin:0 8px}
+@media(max-width:740px){header{height:auto;min-height:66px;flex-wrap:wrap;padding:16px 20px;gap:8px}nav{width:100%}nav a{margin:0 16px 0 0}.checkout-grid{grid-template-columns:1fr}main{margin-top:27px}.card{padding:20px}.summary{order:-1}}
 </style>
 </head>
 <body>
-<header><a href="index.html"><strong>Dr Hadeel</strong></a><nav><a href="index.html">Home</a><a href="index.html#inside">The Book</a><a href="contact.html">Contact</a></nav></header>
+<header><a href="index.html"><strong>Dr Hadeel</strong></a><nav><a href="index.html">Continue shopping</a><a href="contact.html">Contact</a></nav></header>
 <main>
-<div class="eyebrow">MOVE BETTER Essentials · Digital edition</div>
+<div class="crumb"><a href="index.html">Home</a> / Checkout</div>
 <h1>Checkout</h1>
-<p class="intro">Review the digital edition and your local price below. Your PDF will be delivered by email after a payment has been successfully confirmed.</p>
-<div class="layout">
-<section class="panel" aria-labelledby="details-title">
-<h2 id="details-title">Purchase details</h2>
+<p class="sub">You're one step away from moving better.</p>
+<div class="checkout-grid">
+<section class="card">
+<h2 class="section-title">Contact information</h2>
+<form id="checkout-form" novalidate>
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<p class="hint">Your digital edition will be delivered to this email after payment is confirmed.</p>
 <label for="country">Country / region</label>
 <select id="country" name="country">
-<option value="EG">Egypt</option>
-<option value="US">United States</option>
+<option value="EG">🇪🇬 Egypt</option>
+<option value="US">🇺🇸 United States</option>
 </select>
-<label for="email">Email address</label>
-<input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-help">
-<button class="button" type="button">Secure checkout</button>
+<h2 class="section-title" style="margin-top:28px">Payment method</h2>
+<div class="payment-choice">
+<input class="radio" type="radio" name="payment" checked aria-label="Online payment">
+<div class="payment-copy"><strong id="payment-title">Secure online payment</strong><small id="payment-description">Payment will be completed through the secure payment provider.</small></div>
+<span class="secure">SECURE</span>
+</div>
+<button class="pay" type="submit">Continue to secure payment</button>
+<div class="message" id="checkout-message" role="status" aria-live="polite"></div>
+<p class="terms">By continuing, you agree to our <a href="refund-policy.html">Return &amp; Refund Policy</a> and <a href="privacy-policy.html">Privacy Policy</a>.</p>
+</form>
 </section>
-<aside class="panel" aria-labelledby="summary-title">
-<h2 id="summary-title">Order summary</h2>
-<div class="summary-line"><span>Product</span><strong>MOVE BETTER Essentials</strong></div>
-<div class="summary-line"><span>Format</span><span>Illustrated digital PDF</span></div>
-<div class="summary-line"><span>Delivery</span><span>Email after confirmed payment</span></div>
-<div class="summary-line total"><span>Local price</span><span class="price" id="price">Loading…</span></div>
-<p class="help" id="price-note">The displayed price depends on your selected country.</p>
-<p class="note">Digital delivery is intended for the purchaser's personal use. Please review the <a href="refund-policy.html">Return &amp; Refund Policy</a> and <a href="privacy-policy.html">Privacy Policy</a> before purchase.</p>
+<aside class="card summary">
+<h2 class="section-title">Order summary</h2>
+<div class="product">
+<img class="cover" src="book-cover.png" alt="MOVE BETTER Essentials cover">
+<div><div class="product-name">MOVE BETTER Essentials</div><div class="product-meta">Illustrated digital PDF · 1 item</div></div>
+</div>
+<div class="line"><span>Subtotal</span><span id="subtotal">Loading…</span></div>
+<div class="line"><span>Delivery</span><span>Digital delivery · Free</span></div>
+<div class="line total"><span>Total</span><strong id="total">Loading…</strong></div>
+<p class="hint" id="price-note">Price shown for your selected country.</p>
 </aside>
 </div>
-<div class="links"><a href="index.html">Return to home</a><a href="contact.html">Contact support</a></div>
+<a class="back" href="index.html">← Back to the book</a>
 </main>
 <footer>© <span id="year">2026</span> Dr Hadeel · MOVE BETTER Essentials<br><br><a href="privacy-policy.html">Privacy Policy</a><a href="refund-policy.html">Return &amp; Refund Policy</a><a href="contact.html">Contact Us</a></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
- const country=document.getElementById('country'),price=document.getElementById('price'),note=document.getElementById('price-note');
+ const country=document.getElementById('country'),subtotal=document.getElementById('subtotal'),total=document.getElementById('total'),note=document.getElementById('price-note'),form=document.getElementById('checkout-form'),message=document.getElementById('checkout-message');
+ const paymentTitle=document.getElementById('payment-title'),paymentDescription=document.getElementById('payment-description');
  function savedCountry(){const m=document.cookie.match(/(?:^|; )mb_country=([^;]+)/);return m?decodeURIComponent(m[1]):'';}
  function saveCountry(code){document.cookie='mb_country='+encodeURIComponent(code)+'; max-age=31536000; path=/; SameSite=Lax';}
- async function showPrice(){
+ async function updatePrice(){
   const code=country.value;saveCountry(code);
-  if(code==='US'){price.textContent='$3.00 USD';note.textContent='United States local price';return;}
-  price.textContent='Loading…';note.textContent='Egypt local price';
+  if(code==='US'){subtotal.textContent='$3.00 USD';total.textContent='$3.00 USD';note.textContent='United States price';paymentTitle.textContent='International payment';paymentDescription.textContent='International checkout option';return;}
+  subtotal.textContent='Loading…';total.textContent='Loading…';note.textContent='Egypt local price';paymentTitle.textContent='Secure online payment';paymentDescription.textContent='Payment will be completed through the secure payment provider.';
   try{
-   const response=await fetch('rates.json?updated='+Date.now(),{cache:'no-store'});
-   if(!response.ok)throw new Error('Price unavailable');
-   const data=await response.json(),amount=data?.local_price?.amount;
-   if(typeof amount!=='string'||!/^\d+\.\d{2}$/.test(amount))throw new Error('Invalid price');
-   price.textContent='EGP '+Number(amount).toLocaleString('en-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
-   note.textContent='Egypt local price';
-  }catch(e){price.textContent='Temporarily unavailable';note.textContent='Please check again shortly.';}
+   const response=await fetch('rates.json?updated='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Price unavailable');
+   const data=await response.json(),amount=data?.local_price?.amount;if(typeof amount!=='string'||!/^\\d+\\.\\d{2}$/.test(amount))throw new Error('Invalid price');
+   const formatted='EGP '+Number(amount).toLocaleString('en-EG',{minimumFractionDigits:2,maximumFractionDigits:2});subtotal.textContent=formatted;total.textContent=formatted;
+  }catch(e){subtotal.textContent='Unavailable';total.textContent='Unavailable';note.textContent='Please check the local price again shortly.';}
  }
- const saved=savedCountry();if(saved==='US'||saved==='EG')country.value=saved;
- country.addEventListener('change',showPrice);showPrice();
+ const saved=savedCountry();if(saved==='US'||saved==='EG')country.value=saved;updatePrice();country.addEventListener('change',updatePrice);
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  message.textContent='Online payment is not connected yet. Please try again once checkout is available. No payment has been taken.';
+  message.classList.add('show');
+ });
 })();
 </script>
 </body>
