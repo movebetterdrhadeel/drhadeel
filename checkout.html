@@ -29,7 +29,7 @@ select:focus,input:focus{outline:2px solid #536f5b44;border-color:var(--sage)}
 .status{padding:15px;background:#edf1e9;border-left:3px solid var(--sage);margin-top:20px;font:.86rem Arial,sans-serif;color:#425448}
 .status strong{display:block;margin-bottom:4px}
 .note{font:.82rem Arial,sans-serif;color:var(--muted);margin-top:18px}
-.button{display:block;width:100%;margin-top:22px;padding:14px 18px;border:0;border-radius:3px;background:#d8ddd3;color:#536052;text-align:center;font:700 .88rem Arial,sans-serif;letter-spacing:.03em;cursor:not-allowed}
+.button{display:block;width:100%;margin-top:22px;padding:14px 18px;border:0;border-radius:3px;background:var(--sage);color:#fff;text-align:center;font:700 .88rem Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
 .links{font:.82rem Arial,sans-serif;margin-top:20px}.links a{color:var(--sage);margin-right:12px}
 footer{padding:28px 20px;text-align:center;border-top:1px solid var(--line);font:.8rem Arial,sans-serif;color:var(--muted)}
 footer a{color:var(--sage);text-decoration:none;margin:0 9px}
@@ -52,8 +52,7 @@ footer a{color:var(--sage);text-decoration:none;margin:0 9px}
 </select>
 <label for="email">Email address</label>
 <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-help">
-<button class="button" type="button" id="test-checkout">Test checkout</button>
-<p class="help" id="test-checkout-message" role="status" aria-live="polite">Test mode only. No payment will be taken.</p>
+<button class="button" type="button">Secure checkout</button>
 </section>
 <aside class="panel" aria-labelledby="summary-title">
 <h2 id="summary-title">Order summary</h2>
@@ -70,7 +69,6 @@ footer a{color:var(--sage);text-decoration:none;margin:0 9px}
 <footer>© <span id="year">2026</span> Dr Hadeel · MOVE BETTER Essentials<br><br><a href="privacy-policy.html">Privacy Policy</a><a href="refund-policy.html">Return &amp; Refund Policy</a><a href="contact.html">Contact Us</a></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('test-checkout').addEventListener('click',function(){document.getElementById('test-checkout-message').textContent='Test successful: the checkout button is clickable. No payment was processed.';});
 (function(){
  const country=document.getElementById('country'),price=document.getElementById('price'),note=document.getElementById('price-note');
  function savedCountry(){const m=document.cookie.match(/(?:^|; )mb_country=([^;]+)/);return m?decodeURIComponent(m[1]):'';}
