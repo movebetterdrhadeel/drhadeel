@@ -99,7 +99,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
  function saveCountry(code){document.cookie='mb_country='+encodeURIComponent(code)+'; max-age=31536000; path=/; SameSite=Lax';}
  async function updatePrice(){
   const code=country.value;saveCountry(code);
-  if(code==='US'){subtotal.textContent='$3.00 USD';total.textContent='$3.00 USD';note.textContent='United States price';paymentTitle.textContent='Payment by arrangement';paymentDescription.textContent='Contact us to arrange an available payment method.';paymentHelp.textContent='Online card payment is not available yet. Contact us to discuss payment and delivery of your digital edition.';paymentSubmit.textContent='Contact us about payment';return;}
+  if(code==='US'){subtotal.textContent='$3.00 USD';total.textContent='$3.00 USD';note.textContent='United States price';paymentTitle.textContent='PayPal / bank transfer';paymentDescription.textContent='Request PayPal or bank transfer details through WhatsApp.';paymentHelp.textContent='Online card checkout is not available yet. Contact us to arrange payment by PayPal or bank transfer. Your digital edition will be emailed after payment is verified.';paymentSubmit.textContent='Request PayPal / bank transfer details';return;}
   subtotal.textContent='Loading…';total.textContent='Loading…';note.textContent='Egypt local price';paymentTitle.textContent='Manual payment · InstaPay / bank transfer';paymentDescription.textContent='Available for customers in Egypt. Request the payment details through WhatsApp.';paymentHelp.textContent='After you request payment instructions, we will share the details with you. Your order is confirmed only after payment is received and verified. Your PDF will then be sent to your email.';paymentSubmit.textContent='Request payment instructions';
   try{
    const response=await fetch('rates.json?updated='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Price unavailable');
@@ -117,7 +117,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const subject=isEgypt?'MOVE BETTER Essentials payment instructions':'MOVE BETTER Essentials international payment enquiry';
   const body=isEgypt
    ? 'Hello, I would like to purchase MOVE BETTER Essentials.\nEmail: '+email+'\nCountry: Egypt\nTotal: '+amount+'\nPlease send me the InstaPay / bank transfer details.'
-   : 'Hello, I would like to purchase MOVE BETTER Essentials.\nEmail: '+email+'\nCountry: United States\nTotal: '+amount+'\nPlease let me know the available payment method.';
+   : 'Hello, I would like to purchase MOVE BETTER Essentials.\nEmail: '+email+'\nCountry: United States\nTotal: '+amount+'\nPlease send me the PayPal or bank transfer details.';
   const url='https://wa.me/201104547082?text='+encodeURIComponent(body);
   message.innerHTML='No payment has been taken yet. Tap below to request payment details via WhatsApp. Your PDF will be delivered only after payment is verified. <br><br><a href="'+url+'" target="_blank" rel="noopener" style="color:#536f5b;font-weight:700">Open WhatsApp to contact us</a>';
   message.classList.add('show');
