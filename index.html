@@ -63,11 +63,11 @@ document.getElementById('year').textContent=new Date().getFullYear();
    purchaseStatus.textContent='Paymob checkout · Coming soon';
    loadEgyptPrice();
   }else if(code==='US'){
-   note.textContent='United States selected. Google Play Books link will be added after approval.';
+   note.textContent='United States selected. Request PayPal or bank transfer details at checkout.';
    displayPrice.textContent='$3.00 USD';
    priceContext.textContent='United States price';
-   purchaseStatus.textContent='Google Play Books · Coming soon';
-   regionalStatus.textContent='🇺🇸 United States selected · USD purchase through Google Play Books will be available after approval.';
+   purchaseStatus.textContent='PayPal / bank transfer · Request details at checkout';
+   regionalStatus.textContent='🇺🇸 United States selected · PayPal or bank transfer can be arranged through checkout.';
   }else{
    note.textContent='Choose a country to see its purchase information.';
    displayPrice.textContent='Choose country';
